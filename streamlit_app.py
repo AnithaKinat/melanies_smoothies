@@ -1,6 +1,6 @@
 # Import python packages
 import streamlit as st
-from snowflake.snowpark.context import get_active_session
+
 from snowflake.snowpark.functions import col
 #import os
 
@@ -11,19 +11,14 @@ st.write(
   """
 )
 
-#import streamlit as st
+
 
 name_on_order = st.text_input("Name on Smoothie")
 st.write("The name on your smoothie will be:", name_on_order)
 
-#option = st.selectbox(
-#   "What is your favourite fruit?",
- #   ("Banana", "Strawberries", "Peaches"),
-#)
 
-#st.write("Your favourite fruit is:", option)
-
-session = get_active_session()
+cnx = st.connection("snowflake")
+session = cnx.session()
 my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT_NAME'))
 #st.dataframe(data=my_dataframe, use_container_width=True)
 
